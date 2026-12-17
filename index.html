@@ -385,6 +385,7 @@
       </form>
       <div class="aviso-entrar" id="aviso-entrar"></div>
       <a class="criar-conta" href="#entrar" id="criar-conta">Não tem conta? Criar conta grátis</a>
+      <a class="criar-conta" href="#entrar" id="esqueci-senha">Esqueci a senha</a>
     </div>
   </div>
 </section>
@@ -537,7 +538,11 @@
     try {
       var contas = lerContas();
       var protegida = await senhaProtegida(email, senha);
-      if (modoConta === "criar") {
+      if (modoConta === "redefinir") {
+        contas[email] = { senha: protegida, criadaEm: (contas[email] && contas[email].criadaEm) || new Date().toISOString() };
+        guardarContas(contas);
+        aplicarEntrada(email);
+      } else if (modoConta === "criar") {
         if (contas[email]) {
           mostrarAviso("Esse e-mail já tem conta neste aparelho. Toca em “Já tenho conta” e entra com sua senha.");
           return;
@@ -572,6 +577,16 @@
       linkCriarConta.textContent = "Não tem conta? Criar conta grátis";
       avisoEntrar.style.display = "none";
     }
+    document.getElementById("entrar-email").focus();
+  });
+
+  document.getElementById("esqueci-senha").addEventListener("click", function (evento) {
+    evento.preventDefault();
+    modoConta = "redefinir";
+    tituloEntrar.textContent = "Criar nova senha";
+    botaoEntrar.textContent = "Salvar nova senha e entrar";
+    linkCriarConta.textContent = "Já tenho conta";
+    mostrarAviso("Sem problema: digita seu e-mail, cria uma senha nova e toca em Salvar nova senha e entrar.");
     document.getElementById("entrar-email").focus();
   });
 
