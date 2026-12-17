@@ -118,6 +118,40 @@
   nav a{transition:color .25s ease}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revelar{opacity:1;transform:none}}
 
+
+  /* Planos e entrar */
+  .planos{padding:84px 0 20px}
+  .planos-centro{text-align:center;max-width:720px;margin:0 auto}
+  .teste-gratis{background:var(--verde);border-radius:20px;color:#eef0e4;padding:44px 40px;margin:52px 0 34px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .teste-gratis .rotulo{color:var(--dourado)}
+  .teste-gratis h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(30px,4vw,44px);color:#fff;margin:12px 0 10px}
+  .teste-gratis p{color:#c9d2c6;font-size:18px}
+  .grade-planos{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:22px}
+  .plano{background:#fff;border:1px solid #e4ddcb;border-radius:18px;padding:30px 26px;display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .35s ease,box-shadow .35s ease}
+  .plano:hover{transform:translateY(-8px);box-shadow:0 24px 44px rgba(6,35,27,.18)}
+  .plano.destaque{border:2px solid var(--dourado)}
+  .selo-recomendado{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--dourado);color:var(--verde-escuro);font-weight:800;font-size:12px;letter-spacing:.14em;border-radius:999px;padding:6px 16px;white-space:nowrap}
+  .plano h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:30px;color:var(--verde-escuro)}
+  .plano-periodo{color:var(--texto-suave);font-size:15px}
+  .plano-preco{font-size:32px;font-weight:800;color:var(--verde-escuro);margin:8px 0 4px}
+  .plano ul{list-style:none;border-top:1px solid #eee5d2;padding-top:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .plano li{color:var(--texto-suave);font-size:16px}
+  .plano li::before{content:"✓ ";color:var(--verde-claro);font-weight:800}
+  .btn-plano{display:block;text-align:center;border-radius:10px;padding:15px 18px;font-weight:700;font-size:16px;margin-top:18px;transition:transform .25s ease,box-shadow .25s ease}
+  .btn-plano:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(6,35,27,.25)}
+  .btn-plano:active{transform:scale(.96)}
+  .btn-comprar{background:var(--verde);color:#fff}
+  .btn-detalhes{background:#dcebe0;color:var(--verde-escuro)}
+  .entrar{padding:64px 0 84px}
+  .entrar-caixa{background:#fff;border:1px solid #e4ddcb;border-radius:20px;max-width:520px;margin:0 auto;padding:44px 40px}
+  .entrar-caixa h2{font-size:38px}
+  .entrar-caixa p{color:var(--texto-suave);font-size:17px;line-height:1.55;margin-bottom:26px}
+  .entrar-caixa label{display:block;font-weight:700;color:var(--verde-escuro);margin:16px 0 8px}
+  .entrar-caixa input{width:100%;padding:15px 16px;border:1px solid #cfd4c6;border-radius:10px;font-size:17px}
+  .entrar-caixa .btn{width:100%;text-align:center;margin-top:26px;border:none;font-family:inherit}
+  .criar-conta{display:block;text-align:center;margin-top:20px;color:var(--verde-claro);font-weight:700}
+  .aviso-entrar{display:none;background:#fbf6ea;border:1px solid var(--dourado);border-radius:10px;padding:14px 16px;margin-top:20px;color:var(--texto);font-size:15px;line-height:1.5}
+
   @media (max-width:900px){
     nav{display:none}
     .hero-grade{grid-template-columns:1fr;padding:56px 24px 72px}
@@ -140,9 +174,9 @@
       <a class="ativo" href="#inicio">Início</a>
       <a href="#conteudos">Conteúdos</a>
       <a href="#membros">Área de membros</a>
-      <a href="#membros">Planos</a>
+      <a href="#planos">Planos</a>
     </nav>
-    <a class="btn-login" href="https://clube-do-pro-premium.douglinhassouzinho.chatgpt.site/">Login</a>
+    <a class="btn-login" href="#entrar">Login</a>
   </div>
 </header>
 
@@ -197,7 +231,7 @@
           <div class="cartao-meta">00:12 · Gratuito</div>
           <h3>Bem-vindo ao Clube do Pro</h3>
           <p>Conheça a experiência de vídeo da área de membros.</p>
-          <a class="cartao-link" href="https://clube-do-pro-premium.douglinhassouzinho.chatgpt.site/">Ver conteúdo <span>↗</span></a>
+          <a class="cartao-link" href="#membros">Ver conteúdo <span>↗</span></a>
         </div>
       </article>
 
@@ -211,7 +245,7 @@
           <div class="cartao-meta">Leitura · Exclusivo</div>
           <h3>Autocuidado pessoal</h3>
           <p>Pequenos hábitos para uma rotina mais equilibrada.</p>
-          <a class="cartao-link" href="#membros">Desbloquear conteúdo <span>🔒</span></a>
+          <a class="cartao-link" href="#planos">Desbloquear conteúdo <span>🔒</span></a>
         </div>
       </article>
 
@@ -225,7 +259,7 @@
           <div class="cartao-meta">Leitura · Exclusivo</div>
           <h3>Organize sua rotina</h3>
           <p>Aprenda a priorizar o que realmente importa.</p>
-          <a class="cartao-link" href="#membros">Desbloquear conteúdo <span>🔒</span></a>
+          <a class="cartao-link" href="#planos">Desbloquear conteúdo <span>🔒</span></a>
         </div>
       </article>
 
@@ -239,11 +273,119 @@
           <div class="cartao-meta">Conteúdo · Exclusivo</div>
           <h3>Clube Pro</h3>
           <p></p>
-          <a class="cartao-link" href="#membros">Desbloquear conteúdo <span>🔒</span></a>
+          <a class="cartao-link" href="#planos">Desbloquear conteúdo <span>🔒</span></a>
         </div>
       </article>
     </div>
     <p class="sem-resultado" id="sem-resultado">Nenhum conteúdo encontrado para essa busca.</p>
+  </div>
+</section>
+
+
+<section class="planos" id="planos">
+  <div class="container">
+    <div class="planos-centro">
+      <div class="rotulo">CLUBE DO PRO</div>
+      <h2>Escolha seu plano</h2>
+      <p class="subtitulo">Desbloqueie conteúdos exclusivos e aprenda no seu ritmo.</p>
+    </div>
+
+    <div class="teste-gratis">
+      <div>
+        <div class="rotulo">EXPERIMENTE PRIMEIRO</div>
+        <h3>7 dias de teste grátis</h3>
+        <p>Uma vez por conta, sem cartão e sem cobrança automática.</p>
+      </div>
+      <a class="btn btn-dourado" href="#entrar">Entrar para testar grátis</a>
+    </div>
+
+    <div class="grade-planos">
+      <article class="plano">
+        <h3>Mensal</h3>
+        <div class="plano-periodo">1 mês</div>
+        <div class="plano-preco">R$ 50,00</div>
+        <ul>
+          <li>Conteúdos exclusivos</li>
+          <li>Player premium</li>
+          <li>Acesso em qualquer tela</li>
+        </ul>
+        <a class="btn-plano btn-comprar" href="#entrar">Comprar plano</a>
+      </article>
+
+      <article class="plano">
+        <h3>Trimestral</h3>
+        <div class="plano-periodo">3 meses</div>
+        <div class="plano-preco">R$ 120,00</div>
+        <ul>
+          <li>Conteúdos exclusivos</li>
+          <li>Player premium</li>
+          <li>Acesso em qualquer tela</li>
+          <li>Economia inteligente</li>
+        </ul>
+        <a class="btn-plano btn-detalhes" href="#entrar">Ver detalhes do plano</a>
+      </article>
+
+      <article class="plano">
+        <h3>Semestral</h3>
+        <div class="plano-periodo">6 meses</div>
+        <div class="plano-preco">R$ 200,00</div>
+        <ul>
+          <li>Conteúdos exclusivos</li>
+          <li>Player premium</li>
+          <li>Acesso em qualquer tela</li>
+          <li>Economia inteligente</li>
+        </ul>
+        <a class="btn-plano btn-detalhes" href="#entrar">Ver detalhes do plano</a>
+      </article>
+
+      <article class="plano destaque">
+        <span class="selo-recomendado">RECOMENDADO</span>
+        <h3>Anual</h3>
+        <div class="plano-periodo">12 meses</div>
+        <div class="plano-preco">R$ 350,00</div>
+        <ul>
+          <li>Conteúdos exclusivos</li>
+          <li>Player premium</li>
+          <li>Acesso em qualquer tela</li>
+          <li>Economia inteligente</li>
+          <li>Prioridade no suporte</li>
+        </ul>
+        <a class="btn-plano btn-detalhes" href="#entrar">Ver detalhes do plano</a>
+      </article>
+
+      <article class="plano">
+        <h3>Vitalício</h3>
+        <div class="plano-periodo">Acesso para sempre</div>
+        <div class="plano-preco">R$ 1.000,00</div>
+        <ul>
+          <li>Conteúdos exclusivos</li>
+          <li>Player premium</li>
+          <li>Acesso em qualquer tela</li>
+          <li>Economia inteligente</li>
+          <li>Prioridade no suporte</li>
+          <li>Sem renovação</li>
+        </ul>
+        <a class="btn-plano btn-detalhes" href="#entrar">Ver detalhes do plano</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="entrar" id="entrar">
+  <div class="container">
+    <div class="entrar-caixa">
+      <h2 id="entrar-titulo">Entrar na sua conta</h2>
+      <p>Use seu e-mail e senha cadastrados para acessar seus conteúdos.</p>
+      <form id="form-entrar">
+        <label for="entrar-email">E-mail</label>
+        <input id="entrar-email" type="email" autocomplete="email" required>
+        <label for="entrar-senha">Senha</label>
+        <input id="entrar-senha" type="password" autocomplete="current-password" required>
+        <button class="btn btn-dourado" type="submit">Entrar</button>
+      </form>
+      <div class="aviso-entrar" id="aviso-entrar"></div>
+      <a class="criar-conta" href="#entrar" id="criar-conta">Não tem conta? Criar conta grátis</a>
+    </div>
   </div>
 </section>
 
@@ -257,7 +399,7 @@
       </div>
       <div class="membros-acoes">
         <a class="btn btn-dourado" href="#conteudos">Assistir aos vídeos</a>
-        <a class="btn btn-contorno" href="https://clube-do-pro-premium.douglinhassouzinho.chatgpt.site/">Ver planos</a>
+        <a class="btn btn-contorno" href="#planos">Ver planos</a>
       </div>
     </div>
   </div>
@@ -325,10 +467,30 @@
       }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".conteudos-topo, .cartao, .membros-caixa").forEach(function (elemento, indice) {
+  document.querySelectorAll(".conteudos-topo, .cartao, .membros-caixa, .planos-centro, .teste-gratis, .plano, .entrar-caixa").forEach(function (elemento, indice) {
     elemento.classList.add("revelar");
     elemento.style.transitionDelay = (indice % 2) * 0.12 + "s";
     observador.observe(elemento);
+  });
+
+  // Link com ?view=plans abre direto nos planos; ?view=customer abre no entrar.
+  var visao = new URLSearchParams(window.location.search).get("view");
+  if (visao === "plans" || visao === "customer") {
+    var alvoVisao = document.getElementById(visao === "plans" ? "planos" : "entrar");
+    if (alvoVisao) setTimeout(function () { alvoVisao.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350);
+  }
+
+  // Entrar / criar conta (tela visual; conta de verdade ainda nao ligada).
+  var avisoEntrar = document.getElementById("aviso-entrar");
+  document.getElementById("form-entrar").addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    avisoEntrar.textContent = "Esta tela de entrar ainda não está ligada a contas de verdade neste site. Para assinar, use o botão do plano na página de vendas do Clube do Pro.";
+    avisoEntrar.style.display = "block";
+  });
+  document.getElementById("criar-conta").addEventListener("click", function () {
+    document.getElementById("entrar-titulo").textContent = "Criar conta grátis";
+    avisoEntrar.textContent = "A criação de conta ainda não está ligada neste site. Os 7 dias de teste grátis começam quando a conta for ligada.";
+    avisoEntrar.style.display = "block";
   });
 </script>
 
