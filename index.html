@@ -375,13 +375,13 @@
   <div class="container">
     <div class="entrar-caixa">
       <h2 id="entrar-titulo">Entrar na sua conta</h2>
-      <p>Use seu e-mail e senha cadastrados para acessar seus conteúdos.</p>
+      <p>Use seu e-mail e senha cadastrados para acessar seus conteúdos. Primeira vez aqui? Toca em “Criar conta grátis”, digita e-mail e senha e toca em Criar conta e entrar.</p>
       <form id="form-entrar">
         <label for="entrar-email">E-mail</label>
         <input id="entrar-email" type="email" autocomplete="email" required>
         <label for="entrar-senha">Senha</label>
         <input id="entrar-senha" type="password" autocomplete="current-password" required>
-        <button class="btn btn-dourado" type="submit">Entrar</button>
+        <button class="btn btn-dourado" type="submit" id="botao-entrar">Entrar</button>
       </form>
       <div class="aviso-entrar" id="aviso-entrar"></div>
       <a class="criar-conta" href="#entrar" id="criar-conta">Não tem conta? Criar conta grátis</a>
@@ -480,13 +480,106 @@
     if (alvoVisao) setTimeout(function () { alvoVisao.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350);
   }
 
-  // Entrar / criar conta (tela visual; conta de verdade ainda nao ligada).
+  // Entrar / criar conta com e-mail e senha, guardado neste aparelho.
   var avisoEntrar = document.getElementById("aviso-entrar");
-  document.getElementById("form-entrar").addEventListener("submit", function (evento) {
-    evento.preventDefault();
-    avisoEntrar.textContent = "Esta tela de entrar ainda não está ligada a contas de verdade neste site. Para assinar, use o botão do plano na página de vendas do Clube do Pro.";
+  var tituloEntrar = document.getElementById("entrar-titulo");
+  var botaoEntrar = document.getElementById("botao-entrar");
+  var linkCriarConta = document.getElementById("criar-conta");
+  var modoConta = "entrar";
+
+  function mostrarAviso(texto) {
+    avisoEntrar.textContent = texto;
     avisoEntrar.style.display = "block";
+  }
+  function lerContas() {
+    try { return JSON.parse(localStorage.getItem("clubeProPremiumContas") || "{}"); }
+    catch (e) { return {}; }
+  }
+  function guardarContas(contas) {
+    localStorage.setItem("clubeProPremiumContas", JSON.stringify(contas));
+  }
+  async function senhaProtegida(email, senha) {
+    var texto = email + "|" + senha;
+    if (window.crypto && crypto.subtle) {
+      var dados = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+      return Array.from(new Uint8Array(dados)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }
+    var h = 0;
+    for (var i = 0; i < texto.length; i++) { h = ((h << 5) - h + texto.charCodeAt(i)) | 0; }
+    return "simples-" + h;
+  }
+  function aplicarEntrada(email) {
+    localStorage.setItem("clubeProPremiumSessao", email);
+    var botaoLogin = document.querySelector(".btn-login");
+    if (botaoLogin) { botaoLogin.textContent = "Minha conta"; botaoLogin.setAttribute("href", "#membros"); }
+    document.querySelectorAll(".cadeado").forEach(function (c) { c.style.display = "none"; });
+    document.querySelectorAll(".cartao-link").forEach(function (link) {
+      if (link.textContent.indexOf("Desbloquear") !== -1) {
+        link.innerHTML = "Ver conteúdo <span>↗</span>";
+        link.setAttribute("href", "#conteudos");
+      }
+    });
+    mostrarAviso("✓ Você entrou, " + email + "! Conteúdos liberados neste aparelho. Rolando para a Área de membros…");
+    setTimeout(function () {
+      document.getElementById("membros").scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 700);
+  }
+
+  document.getElementById("form-entrar").addEventListener("submit", async function (evento) {
+    evento.preventDefault();
+    var email = document.getElementById("entrar-email").value.trim().toLowerCase();
+    var senha = document.getElementById("entrar-senha").value;
+    if (!email || senha.length < 4) {
+      mostrarAviso("Digita seu e-mail e uma senha com pelo menos 4 letras ou números.");
+      return;
+    }
+    botaoEntrar.disabled = true;
+    try {
+      var contas = lerContas();
+      var protegida = await senhaProtegida(email, senha);
+      if (modoConta === "criar") {
+        if (contas[email]) {
+          mostrarAviso("Esse e-mail já tem conta neste aparelho. Toca em “Já tenho conta” e entra com sua senha.");
+          return;
+        }
+        contas[email] = { senha: protegida, criadaEm: new Date().toISOString() };
+        guardarContas(contas);
+        aplicarEntrada(email);
+      } else if (!contas[email]) {
+        mostrarAviso("Ainda não tem conta com esse e-mail neste aparelho. Toca em “Criar conta grátis” aqui embaixo, digita e-mail e senha e toca em Criar conta e entrar.");
+      } else if (contas[email].senha !== protegida) {
+        mostrarAviso("Senha errada para esse e-mail. Confere a senha e toca em Entrar de novo.");
+      } else {
+        aplicarEntrada(email);
+      }
+    } finally {
+      botaoEntrar.disabled = false;
+    }
   });
+
+  linkCriarConta.addEventListener("click", function (evento) {
+    evento.preventDefault();
+    if (modoConta === "entrar") {
+      modoConta = "criar";
+      tituloEntrar.textContent = "Criar conta grátis";
+      botaoEntrar.textContent = "Criar conta e entrar";
+      linkCriarConta.textContent = "Já tenho conta";
+      mostrarAviso("Primeira vez: digita seu e-mail, cria uma senha e toca em Criar conta e entrar. Começam seus 7 dias de teste grátis.");
+    } else {
+      modoConta = "entrar";
+      tituloEntrar.textContent = "Entrar na sua conta";
+      botaoEntrar.textContent = "Entrar";
+      linkCriarConta.textContent = "Não tem conta? Criar conta grátis";
+      avisoEntrar.style.display = "none";
+    }
+    document.getElementById("entrar-email").focus();
+  });
+
+  var sessaoAtual = localStorage.getItem("clubeProPremiumSessao");
+  if (sessaoAtual) {
+    var botaoLoginAtual = document.querySelector(".btn-login");
+    if (botaoLoginAtual) { botaoLoginAtual.textContent = "Minha conta"; botaoLoginAtual.setAttribute("href", "#membros"); }
+  }
   document.getElementById("criar-conta").addEventListener("click", function () {
     document.getElementById("entrar-titulo").textContent = "Criar conta grátis";
     avisoEntrar.textContent = "A criação de conta ainda não está ligada neste site. Os 7 dias de teste grátis começam quando a conta for ligada.";
